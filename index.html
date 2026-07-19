@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTM操盘课程 · 随机测验</title>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --font:"Satoshi","PingFang SC","Microsoft YaHei",sans-serif;
+  --bg:#f7f6f2;--surf:#fff;--s2:#f5f4f0;--bdr:#e0ddd8;
+  --tx:#1a1a18;--mu:#6b6b68;--fa:#b0afa9;
+  --c1:#2e8b57;--c1b:#e3f5ea;
+  --c2:#2563eb;--c2b:#e5edff;
+  --c3:#c76d13;--c3b:#fdeede;
+  --c4:#7c3aed;--c4b:#f0e8ff;
+  --ok:#2e8b57;--okb:#e3f5ea;
+  --er:#c0392b;--erb:#fdecea;
+  --rad:.75rem;--shadow:0 2px 12px rgba(0,0,0,.08);
+}
+html{-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);min-height:100vh;line-height:1.6}
+button{cursor:pointer;border:none;background:none;font:inherit;color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:700;text-align:center;margin-bottom:4px}
+.sub{text-align:center;color:var(--mu);font-size:.85rem;margin-bottom:22px}
+
+/* Home / mode selector */
+.mode-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rad);padding:22px;box-shadow:var(--shadow);margin-bottom:16px}
+.mode-title{font-size:.78rem;font-weight:700;color:var(--mu);letter-spacing:.05em;margin-bottom:12px;text-transform:uppercase}
+.mode-main{display:flex;flex-direction:column;gap:14px}
+.mode-btn{padding:20px 22px;border-radius:var(--rad);text-align:left;transition:.2s;border:2px solid transparent;color:#fff;background:linear-gradient(135deg,#2e8b57,#1e6b3f);box-shadow:0 4px 14px rgba(46,139,87,.25)}
+.mode-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(46,139,87,.35)}
+.mode-btn .mb-t{font-size:1.05rem;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.mode-btn .mb-d{font-size:.82rem;opacity:.95;line-height:1.5}
+.mode-btn .mb-tag{display:inline-block;background:rgba(255,255,255,.22);padding:3px 10px;border-radius:99px;font-size:.68rem;font-weight:700;margin-top:8px;letter-spacing:.03em}
+
+.mod-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.mod-card{padding:14px 16px;border-radius:.6rem;border:1.5px solid var(--bdr);background:var(--surf);text-align:left;transition:.15s;cursor:pointer}
+.mod-card:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.mod-card.mc1{border-left:4px solid var(--c1)}
+.mod-card.mc2{border-left:4px solid var(--c2)}
+.mod-card.mc3{border-left:4px solid var(--c3)}
+.mod-card.mc4{border-left:4px solid var(--c4)}
+.mod-card .mc-n{font-size:.7rem;font-weight:700;color:var(--mu);margin-bottom:3px}
+.mod-card .mc-t{font-size:.9rem;font-weight:700;margin-bottom:3px}
+.mod-card .mc-d{font-size:.72rem;color:var(--mu)}
+.mc1 .mc-n{color:var(--c1)}.mc2 .mc-n{color:var(--c2)}.mc3 .mc-n{color:var(--c3)}.mc4 .mc-n{color:var(--c4)}
+
+.stat-strip{display:flex;justify-content:center;gap:24px;padding:12px;background:var(--s2);border-radius:.6rem;font-size:.78rem;color:var(--mu);flex-wrap:wrap}
+.stat-strip b{color:var(--tx);font-weight:700}
+
+/* Progress bar */
+.pbar-wrap{margin-bottom:16px}
+.pbar-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--mu);margin-bottom:6px}
+.pbar-track{height:5px;background:var(--bdr);border-radius:99px;overflow:hidden}
+.pbar-fill{height:100%;border-radius:99px;transition:width .3s;background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4))}
+
+/* Mode-mini badge */
+.mode-mini{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;font-size:.72rem;font-weight:600;background:var(--s2);color:var(--mu);border-radius:99px;border:1px solid var(--bdr)}
+
+/* Quiz card */
+.qwrap{animation:fu .25s ease}
+@keyframes fu{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.qcard{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rad);padding:22px;box-shadow:var(--shadow)}
+.qmeta{display:flex;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.qbadge{font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:99px;color:#fff}
+.b-mcq{background:#0891b2}.b-mul{background:#0d9488}.b-ord{background:#7c3aed}
+.qmod{font-size:.68rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--s2);color:var(--mu);border:1px solid var(--bdr)}
+.qmod.qm1{color:var(--c1);border-color:var(--c1);background:var(--c1b)}
+.qmod.qm2{color:var(--c2);border-color:var(--c2);background:var(--c2b)}
+.qmod.qm3{color:var(--c3);border-color:var(--c3);background:var(--c3b)}
+.qmod.qm4{color:var(--c4);border-color:var(--c4);background:var(--c4b)}
+.qnum{font-size:.75rem;color:var(--mu);margin-left:auto}
+.qtext{font-size:.95rem;font-weight:600;line-height:1.65;margin-bottom:16px}
+.hint-toggle{font-size:.75rem;color:var(--mu);text-decoration:underline;margin-bottom:8px;display:inline-block;cursor:pointer}
+.hint-box{font-size:.78rem;color:var(--mu);background:var(--s2);border-radius:.5rem;padding:9px 12px;margin-bottom:12px;display:none;border-left:3px solid var(--fa)}
+
+/* Options */
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{padding:12px 15px;border-radius:.6rem;border:1.5px solid var(--bdr);background:var(--surf);text-align:left;font-size:.88rem;transition:.15s;line-height:1.5;display:flex;align-items:flex-start;gap:10px;width:100%}
+.opt:hover:not([disabled]){background:var(--s2);border-color:var(--mu)}
+.opt .opt-mk{flex-shrink:0;width:22px;height:22px;border:1.5px solid var(--bdr);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;color:var(--mu);background:var(--surf);transition:.15s}
+.opt.mul .opt-mk{border-radius:.3rem}
+.opt.sgl .opt-mk{border-radius:50%}
+.opt.selected{border-color:var(--c2);background:var(--c2b)}
+.opt.selected .opt-mk{background:var(--c2);border-color:var(--c2);color:#fff}
+.opt.ok{border-color:var(--ok)!important;background:var(--okb)!important;color:var(--ok)!important;font-weight:600}
+.opt.ok .opt-mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.er{border-color:var(--er)!important;background:var(--erb)!important;color:var(--er)!important}
+.opt.er .opt-mk{background:var(--er);border-color:var(--er);color:#fff}
+.opt.missed{border-color:var(--ok)!important;background:var(--okb)!important;color:var(--ok)!important;font-weight:600;opacity:.85}
+.opt.missed .opt-mk{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt .opt-body{flex:1;padding-top:1px}
+
+/* Order */
+.ord-hint{font-size:.75rem;color:var(--mu);margin-bottom:8px}
+.ord-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.ord-item{padding:11px 14px;border-radius:.6rem;border:1.5px solid var(--bdr);background:var(--surf);font-size:.88rem;cursor:grab;display:flex;align-items:center;gap:10px;user-select:none;transition:.15s;line-height:1.4}
+.ord-item:active{cursor:grabbing}
+.ord-item.dragging{opacity:.35;border-style:dashed}
+.ord-item.dov{border-color:var(--c4);background:var(--c4b)}
+.ord-item .hdl{color:var(--fa)}
+.ord-item .ino{font-size:.72rem;font-weight:700;color:var(--mu);min-width:16px;background:var(--s2);border-radius:.35rem;padding:2px 6px;text-align:center}
+.ord-item.ok{border-color:var(--ok)!important;background:var(--okb)!important;color:var(--ok)!important}
+.ord-item.ok .ino{background:var(--ok);color:#fff}
+.ord-item.er{border-color:var(--er)!important;background:var(--erb)!important;color:var(--er)!important}
+.ord-item.er .ino{background:var(--er);color:#fff}
+
+/* Feedback */
+.fb{margin-top:12px;padding:11px 14px;border-radius:.625rem;font-size:.85rem;font-weight:600;display:none;animation:fu .2s ease;line-height:1.55}
+.fb.show{display:block}
+.fb.ok{background:var(--okb);color:var(--ok);border:1px solid var(--ok)}
+.fb.er{background:var(--erb);color:var(--er);border:1px solid var(--er)}
+.fb .fb-ans{display:block;font-weight:400;margin-top:4px;font-size:.8rem;opacity:.95}
+
+/* Actions */
+.acts{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.btn-p{padding:9px 22px;border-radius:99px;font-size:.85rem;font-weight:600;color:#fff;background:var(--c2);transition:.15s}
+.btn-p:hover{opacity:.9;transform:translateY(-1px)}
+.btn-p:disabled,.btn-g:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+.btn-p.gr{background:var(--c1)}
+.btn-p.pu{background:var(--c4)}
+.btn-g{padding:9px 22px;border-radius:99px;font-size:.85rem;font-weight:600;background:var(--s2);color:var(--mu);border:1px solid var(--bdr);transition:.15s}
+.btn-g:hover:not(:disabled){color:var(--tx);border-color:var(--mu)}
+
+/* Result */
+.result-card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rad);padding:32px 26px;box-shadow:var(--shadow);animation:fu .35s ease;text-align:center;display:none}
+.result-card.show{display:block}
+.rstars{font-size:2rem;margin-bottom:6px}
+.rscore{font-size:clamp(2.4rem,7vw,4rem);font-weight:700;line-height:1;background:linear-gradient(135deg,var(--c1),var(--c2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.rscore.mid{background:linear-gradient(135deg,var(--c3),#a05510);-webkit-background-clip:text;background-clip:text}
+.rscore.low{background:linear-gradient(135deg,var(--er),#8a2a1e);-webkit-background-clip:text;background-clip:text}
+.rlabel{font-size:1rem;color:var(--mu);margin:8px 0 20px}
+.r-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.rev{text-align:left;margin-top:18px;border-top:1px solid var(--bdr);padding-top:20px}
+.rev h3{font-size:.85rem;color:var(--mu);margin-bottom:10px;font-weight:700}
+.rev-item{padding:11px 14px;border-radius:.5rem;margin-bottom:8px;font-size:.83rem;background:var(--erb);border:1px solid var(--er);color:var(--er)}
+.rev-item.ok-item{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.rev-q{font-weight:600;margin-bottom:4px;line-height:1.5}
+.rev-a{font-size:.76rem;opacity:.9;line-height:1.5}
+
+/* Confetti canvas */
+#confetti{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+
+@media(max-width:540px){
+  .mod-grid{grid-template-columns:1fr}
+  .qcard{padding:16px}
+  .result-card{padding:22px 16px}
+  .stat-strip{gap:14px;font-size:.72rem}
+}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <h1>GTM操盘课程 · 随机测验</h1>
+  <div class="sub">基于用户洞察的中高端业务操盘 · 4大模块混合抽题 · 每次5道</div>
+
+  <!-- HOME -->
+  <div id="home">
+    <div class="mode-card">
+      <div class="mode-title">🎲 主抽题模式</div>
+      <div class="mode-main">
+        <button class="mode-btn" id="btnRandom">
+          <div class="mb-t">🎯 随机抽题（推荐）</div>
+          <div class="mb-d">从4大模块题库中混合抽取5题，题型覆盖单选·多选·排序，每次组合都不同</div>
+          <span class="mb-tag">5题 · 混合题型 · 无限出题</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mode-card">
+      <div class="mode-title">📚 按模块专项练习</div>
+      <div class="mod-grid" id="modGrid"></div>
+    </div>
+
+    <div class="stat-strip">
+      <div>题库总量：<b id="statTotal">0</b> 题</div>
+      <div>单选：<b id="statMcq">0</b></div>
+      <div>多选：<b id="statMul">0</b></div>
+      <div>排序：<b id="statOrd">0</b></div>
+    </div>
+  </div>
+
+  <!-- QUIZ AREA -->
+  <div id="qa" style="display:none"></div>
+
+  <!-- RESULT -->
+  <div class="result-card" id="rp">
+    <div class="rstars" id="rstars">⭐⭐⭐</div>
+    <div class="rscore" id="rsc">0/0</div>
+    <div class="rlabel" id="rlb"></div>
+    <div class="r-actions">
+      <button class="btn-p gr" id="btnNewSet">🎲 再抽一组新题</button>
+      <button class="btn-g" id="btnHome">← 返回首页</button>
+    </div>
+    <div class="rev" id="revArea"></div>
+  </div>
+</div>
+
+<script>
+/* =============== QUESTION BANK ===============
+ * Types: mcq (单选) | mul (多选) | ord (排序)
+ * Modules: 0-3 (基础方法论 / 人群与业务策略 / GTM操盘 / 复盘与品牌)
+ * Sections nested per module.
+ * NOTE: 默写/填空题已剔除。
+ */
+var MODS = [
+  {id:0, title:"基础方法论", col:"c1", desc:"市场细分·机会识别·4P→4R", sections:[
+    {name:"营销框架迭代", emoji:"🔄"},
+    {name:"机会识别与市场细分", emoji:"🎯"},
+    {name:"竞争格局与战略定位", emoji:"⚔️"}
+  ]},
+  {id:1, title:"人群与业务策略", col:"c2", desc:"三圈模型·三维五指标·共情洞察", sections:[
+    {name:"三圈用户模型", emoji:"🎯"},
+    {name:"三维五指标体系", emoji:"📊"},
+    {name:"用户洞察与共情", emoji:"🧠"}
+  ]},
+  {id:2, title:"GTM操盘策略", col:"c3", desc:"四步链路·卖点金字塔·5A旅程", sections:[
+    {name:"GTM四步链路", emoji:"🗺️"},
+    {name:"卖点构建与内容策略", emoji:"💡"},
+    {name:"5A旅程与营销战役", emoji:"⚡"}
+  ]},
+  {id:3, title:"复盘与品牌建设", col:"c4", desc:"复盘闭环·品牌漏斗·忠诚三锁", sections:[
+    {name:"复盘方法论", emoji:"🔍"},
+    {name:"品牌漏斗与忠诚体系", emoji:"🏆"},
+    {name:"品牌人设与长期主义", emoji:"✨"}
+  ]}
+];
+
+var BANK = [
+  // ============ MODULE 0 : 基础方法论 ============
+  // -- 4P/4C/4R
+  {m:0,s:0,t:"ord",q:"营销框架三代迭代正确顺序（拖动排序）：",
+   items:["4P：产品思维（Product/Price/Place/Promotion）","4C：用户思维（Customer/Cost/Convenience/Communication）","4R：关系思维（Relevance/Reaction/Relationship/Reward）"],
+   a:[0,1,2],h:"从产品→用户→关系"},
+  {m:0,s:0,t:"mcq",q:"考核指标从规模转向ASP的核心原因是？",
+   o:["存量竞争时代，增长来自结构优化与价格提升，不再是出货量","产品成本上涨导致利润压缩","竞品持续降价逼迫跟进","供应链瓶颈限制出货规模"],
+   a:0,h:"存量 vs 增量时代转变"},
+  {m:0,s:0,t:"mcq",q:"4R框架中'Reward（回报）'的核心含义是？",
+   o:["为用户创造实质价值，让企业得到持续回报","给用户发放折扣奖励","年终员工奖金机制","复购率考核指标"],
+   a:0,h:"价值交换的双向回报"},
+  {m:0,s:0,t:"mul",q:"以下属于4C框架四要素的是？（多选）",
+   o:["Customer（用户）","Cost（成本）","Convenience（便利）","Communication（沟通）","Promotion（促销）","Product（产品）"],
+   a:[0,1,2,3],h:"4C全是C开头"},
+  {m:0,s:0,t:"mul",q:"4R框架的4个R分别是？（多选）",
+   o:["Relevance（关联）","Reaction（反应）","Relationship（关系）","Reward（回报）","Retention（留存）","Referral（转介绍）"],
+   a:[0,1,2,3],h:"关系营销时代的4个维度"},
+  {m:0,s:0,t:"ord",q:"价值观传导链从左到右正确排序：",
+   items:["品牌价值（建立认知）","用户认同（产生共鸣）","行为转化（发生购买）","忠诚复购（形成粘性）"],
+   a:[0,1,2,3],h:"认知→共鸣→购买→粘性"},
+
+  // -- 机会识别与市场细分
+  {m:0,s:1,t:"mcq",q:"机会识别核心三问是？",
+   o:["谁是我们的用户？他们在意什么？我们凭什么赢？","卖什么？卖给谁？怎么卖？","市场多大？增长多快？利润多少？","用户是谁？竞品是谁？差异是什么？"],
+   a:0,h:"人—需求—竞争优势"},
+  {m:0,s:1,t:"mul",q:"市场细分必须满足哪四个'可'标准？（多选）",
+   o:["可衡量","可触达","可满足","可盈利","可复制","可扩展"],
+   a:[0,1,2,3],h:"能测量·能接触·能服务·能赚钱"},
+  {m:0,s:1,t:"mcq",q:"机会识别的四类宏观变量是？",
+   o:["人口结构变化 / 技术迭代 / 消费观念转变 / 竞争格局重塑","价格 / 渠道 / 产品 / 促销","品牌 / 产品 / 用户 / 渠道","知名度 / 考虑度 / 偏好度 / 忠诚度"],
+   a:0,h:"四类外部环境驱动因素"},
+  {m:0,s:1,t:"mcq",q:"华为Mate7案例中，TGI分析最终锁定的核心人群是？",
+   o:["'学习强国'APP活跃用户→公务员→进而辐射企业主","游戏用户→年轻白领","高净值人群→私营老板","商务人士→企业高管"],
+   a:0,h:"TGI最高=最具辐射性人群"},
+  {m:0,s:1,t:"mul",q:"STP战略三步骤分别对应？（多选）",
+   o:["S = 市场细分（Segmentation）","T = 目标市场（Targeting）","P = 品牌定位（Positioning）","P = 促销（Promotion）","S = 供应（Supply）","T = 触达（Touching）"],
+   a:[0,1,2],h:"先切分→再选择→再定位"},
+  {m:0,s:1,t:"ord",q:"STP战略执行的正确顺序：",
+   items:["Segmentation：切分市场为若干子群","Targeting：从中选择目标子群","Positioning：为目标群建立差异化定位"],
+   a:[0,1,2],h:"先切→再选→再定位"},
+
+  // -- 竞争格局与战略定位
+  {m:0,s:2,t:"mcq",q:"存量竞争时代，差异化的核心来源是？",
+   o:["对目标用户的深度理解，而非产品功能堆砌","更低的价格","更多的营销投入","更广泛的渠道覆盖"],
+   a:0,h:"课程核心论点"},
+  {m:0,s:2,t:"mcq",q:"下列哪项最准确描述'价位段约束'？",
+   o:["不同价格区间对应不同用户心智和竞争规则，高端≠功能堆砌","价格越高利润越大","价位段决定产品配置","低价段无法建立品牌"],
+   a:0,h:"心智价值 vs 物质价值"},
+  {m:0,s:2,t:"mul",q:"高端化三个缺一不可的条件是？（多选）",
+   o:["建立品牌级认知","提供旗舰级体验","匹配高端渠道","投放巨额广告","降低产品价格","扩大产品线"],
+   a:[0,1,2],h:"认知/体验/渠道，少一个都无法真正高端"},
+  {m:0,s:2,t:"mcq",q:"'产品级认知'与'品牌级认知'最核心区别是？",
+   o:["产品级=围绕某一具体能力，最多中端；品牌级=抽象精神认同，才能支撑高端","产品级更难建立","品牌级需要更多广告预算","两者没有本质区别"],
+   a:0,h:"苹果=最创新（品牌级），华为=拍照好（产品级→曾经）"},
+  {m:0,s:2,t:"ord",q:"定位金字塔从底到顶正确顺序：",
+   items:["产品特性（功能参数）","品牌利益（功能价值承诺）","情感价值（精神身份认同）"],
+   a:[0,1,2],h:"由具体到抽象"},
+  {m:0,s:2,t:"mcq",q:"始祖鸟'炸山事件'的核心教训是？",
+   o:["违背品牌价值观（精英运动精神）瞬间流失情感型忠诚用户","广告预算不足","产品定价策略失误","渠道管理不当"],
+   a:0,h:"情感锁最强也最脆弱"},
+
+  // ============ MODULE 1 : 人群与业务策略 ============
+  // -- 三圈用户模型
+  {m:1,s:0,t:"ord",q:"三圈用户模型从内到外正确顺序：",
+   items:["核心圈：高价值·忠诚·高频·高贡献","成长圈：潜力人群·有需求·可培育","机会圈：泛人群·有触点·待激活"],
+   a:[0,1,2],h:"由核心向外辐射"},
+  {m:1,s:0,t:"mcq",q:"核心圈用户的三大特征是？",
+   o:["忠诚·高频·高贡献（ASP高）","数量多·范围广·易获取","年龄小·收入高·学历高","活跃度高·价格敏感低·转介绍强"],
+   a:0,h:"三个核心维度"},
+  {m:1,s:0,t:"mul",q:"三圈用户模型对应的三种运营策略是？（多选）",
+   o:["核心圈：精准维系","成长圈：重点培育","机会圈：广泛触达","核心圈：广泛触达","机会圈：精准维系","全部人群统一运营"],
+   a:[0,1,2],h:"从核心到边缘，精力依次递减"},
+  {m:1,s:0,t:"mcq",q:"为什么要从核心圈用户开始，而不是追求大规模用户？",
+   o:["核心圈用户具有辐射力，能通过口碑带动更大圈层；差异化来自精准，不来自普遍","核心圈用户数量更多","核心圈用户购买成本更低","大众市场没有增长机会"],
+   a:0,h:"差异性来自辐射力强的小群体"},
+  {m:1,s:0,t:"mcq",q:"罗兰贝格消费象限中，'拼多区'的消费特征是？",
+   o:["省钱×理性：只买性价比，不为品牌溢价","花钱×感性：冲动消费，看重情绪","省钱×感性：喜欢但买便宜货","花钱×理性：一次到位买最好的"],
+   a:0,h:"四象限：省钱/花钱 × 理性/感性"},
+  {m:1,s:0,t:"mul",q:"罗兰贝格四象限中，手机高端化最应聚焦哪些人群？（多选）",
+   o:["花钱×理性：一次到位型","花钱×感性：身份表达型","省钱×理性：性价比型","省钱×感性：情感低价型"],
+   a:[0,1],h:"高端=愿意花钱的用户群"},
+
+  // -- 三维五指标
+  {m:1,s:1,t:"mcq",q:"V3（价格敏感度）的业务应用是？",
+   o:["指导定价策略与分层运营，高敏感用户给优惠，低敏感用户主推高端","衡量用户活跃度","判断用户忠诚度","预测用户流失概率"],
+   a:0,h:"价格策略依据"},
+  {m:1,s:1,t:"mcq",q:"A2（推荐意愿）高的用户，最重要的业务价值是？",
+   o:["成为口碑传播者，助力品牌级认知建立和新用户裂变","购买频次更高","对价格不敏感","对品牌黏性更强"],
+   a:0,h:"裂变传播与品牌背书"},
+  {m:1,s:1,t:"mul",q:"三维五指标中，'行为维度B'和'态度维度A'分别包含哪些指标？（多选）",
+   o:["B1：购买频次","B2：渠道偏好","A1：品牌认同","A2：推荐意愿","B3：库存周转","A3：价格锚定"],
+   a:[0,1,2,3],h:"B=用户怎么做；A=用户怎么想"},
+  {m:1,s:1,t:"mcq",q:"三维五指标的核心应用场景是？",
+   o:["人群分层运营·差异化价值主张·资源精准投放","产品功能优先级排序","定价区间划定","渠道选择决策"],
+   a:0,h:"精准运营的依据"},
+  {m:1,s:1,t:"ord",q:"GTM资源金字塔从顶到底三层人群的正确排序：",
+   items:["核心人群（资源最集中·精准投入）","高潜人群（重点培育·转化核心）","泛人群（广泛触达·辐射心智）"],
+   a:[0,1,2],h:"资源倒梯形分配"},
+  {m:1,s:1,t:"mcq",q:"信息饱和原理在用户调研中意味着什么？",
+   o:["同类人访谈3-5个后信息不再新增，代表性靠人群分类正确，而非数量堆砌","必须访谈超过50人才有效","定量调研永远比定性更准确","只有大数据才能了解用户"],
+   a:0,h:"质性研究的饱和点"},
+
+  // -- 用户洞察与共情
+  {m:1,s:2,t:"ord",q:"用户访谈话题挖掘的正确顺序：",
+   items:["聊理想生活与价值观（大梦想·生活态度）","聊行为偏好（购买习惯·使用场景）","聊具体品类细节（功能需求·价格预期）"],
+   a:[0,1,2],h:"从宏观到微观，先建信任"},
+  {m:1,s:2,t:"mcq",q:"尼日利亚商人'Dream Car迟疑一秒'案例说明了什么？",
+   o:["Tecno品牌尚未进入顶级品牌心智位置，还差'最后一口气'","用户对产品质量不满意","Tecno价格太高","该用户不是目标用户"],
+   a:0,h:"迟疑=品牌级认知尚未到达顶端"},
+  {m:1,s:2,t:"mcq",q:"'集体情绪'洞察最典型的商业案例是？",
+   o:["抓住某一代人的集体焦虑/渴望，用产品成为该情绪的出口","找到购买人数最多的用户群","研究销量最高的竞品","分析价格最敏感的消费者"],
+   a:0,h:"情绪出口：焦虑、自我认同、归属感"},
+  {m:1,s:2,t:"mul",q:"用户共情三维分别关注哪些维度？（多选）",
+   o:["集体情绪（情绪共振）","进步方向（自我成长）","核心场景（触发购买时刻）","价格锚点（价格心理）","竞品对比（差异感知）"],
+   a:[0,1,2],h:"情绪→方向→场景"},
+  {m:1,s:2,t:"mcq",q:"用户洞察转化为产品策略的关键步骤是？",
+   o:["洞察→痛点提炼→价值主张→产品feature优先级→沟通语言","调研→报告→会议→决策","数据→图表→PPT→汇报","访谈→录音→转录→归档"],
+   a:0,h:"洞察必须落地为行动"},
+  {m:1,s:2,t:"mul",q:"完整用户画像涵盖哪些维度？（多选）",
+   o:["人口属性（年龄·收入·地域）","消费行为（频次·渠道·价位）","价值观（信念·态度）","品牌认知（对品牌的理解）","场景（触发购买的时刻）","IP地址（设备信息）"],
+   a:[0,1,2,3,4],h:"人是谁·做什么·信什么·如何认知·在哪触发"},
+
+  // ============ MODULE 2 : GTM操盘策略 ============
+  // -- GTM四步链路
+  {m:2,s:0,t:"ord",q:"GTM四步链路正确顺序：",
+   items:["战略洞察（市场洞察/用户洞察/机会定义）","价值主张（核心卖点/产品组合/定价策略）","触达转化（渠道策略/内容沟通/转化路径）","销售增长（成交转化/规模放量/利润提升）"],
+   a:[0,1,2,3],h:"洞察→主张→触达→增长"},
+  {m:2,s:0,t:"mcq",q:"GTM资源金字塔中，哪类人群应该获得最多资源？",
+   o:["核心人群（精准投入·重点突破）","泛人群（规模最大）","高潜人群（增速最快）","机会人群（基数最广）"],
+   a:0,h:"由广到精，资源倒梯形"},
+  {m:2,s:0,t:"mcq",q:"'以用户为中心，以价值为驱动，以ASP为核心指标'，这句话的本质逻辑是？",
+   o:["用户洞察驱动价值创造，最终体现在结构升级和价格提升上","只要做好产品就会有高ASP","ASP提升靠减少低价型号","用户中心化就是用户调研"],
+   a:0,h:"三者的内在逻辑链条"},
+  {m:2,s:0,t:"mcq",q:"首销GTM的核心目标与日常运营最大区别是？",
+   o:["首销=建立心智标杆+快速验证假设；日常=持续运营+渠道深耕","首销预算更多","首销目标是清库存","首销只针对线上渠道"],
+   a:0,h:"首销是探路，日常是耕耘"},
+  {m:2,s:0,t:"mul",q:"GTM洞察三问框架包含哪些核心问题？（多选）",
+   o:["战争打在哪个层级","要构建什么样的形象","有哪些具体举措","预算多少","竞品是谁"],
+   a:[0,1,2],h:"层级定战场·形象定方向·举措定打法"},
+  {m:2,s:0,t:"mcq",q:"渠道策略中，线上线下协同的核心原则是？",
+   o:["线上建心智触达、线下提供体验转化；双渠道不是竞争而是互补","线上价格必须低于线下","线下只做高端旗舰","两者独立运营互不干涉"],
+   a:0,h:"全渠道协同"},
+
+  // -- 卖点构建
+  {m:2,s:1,t:"ord",q:"三级卖点金字塔从底到顶正确顺序：",
+   items:["产品特性（Product Feature）：具体功能参数","品牌利益（Brand Benefit）：功能价值承诺","情感价值（Emotional Value）：精神身份认同"],
+   a:[0,1,2],h:"Feature→Benefit→Emotion"},
+  {m:2,s:1,t:"ord",q:"产品概念屋从底到顶正确顺序：",
+   items:["用户洞察（根基）","品牌承诺（Claim）","支撑理由（RTB）","情感利益（顶层）"],
+   a:[0,1,2,3],h:"洞察为根基，情感为顶层"},
+  {m:2,s:1,t:"mcq",q:"RTB（Reason To Believe）的作用是？",
+   o:["为品牌承诺提供可信赖的技术/事实支撑，让Claim不空洞","替代品牌Claim","用于广告创意","定价参考依据"],
+   a:0,h:"RTB=可信度背书"},
+  {m:2,s:1,t:"mcq",q:"手机品类三个核心沟通赛道是？",
+   o:["通讯（永恒刚需）/ 社会标签（身份认同）/ 娱乐（情绪满足）","影像/性能/续航","品牌/价格/渠道","外观/系统/生态"],
+   a:0,h:"娱乐赛道强则难高端化"},
+  {m:2,s:1,t:"mcq",q:"为什么'娱乐'属性过强的手机品牌难以高端化？",
+   o:["娱乐=消遣消费，与高端所需的'身份认同/精英感'价值相悖","娱乐产品技术含量低","娱乐用户收入低","娱乐手机价格天花板低"],
+   a:0,h:"价值主张与高端定位冲突"},
+  {m:2,s:1,t:"mul",q:"内容沟通漏斗自上而下的三层分别是？（多选）",
+   o:["品牌认知（让人认识你）","用户教育（让人了解你）","转化促销（让人买你）","售后服务（让人复购）","价格谈判（让人还价）"],
+   a:[0,1,2],h:"先认识→再了解→再购买"},
+
+  // -- 5A旅程
+  {m:2,s:2,t:"ord",q:"5A旅程五阶段的正确顺序：",
+   items:["A1 认知（Aware）：初次听说","A2 兴趣（Appeal）：产生好感","A3 主动了解（Ask）：搜索/询问","A4 购买行动（Act）：完成交易","A5 主动推荐（Advocate）：自发安利"],
+   a:[0,1,2,3,4],h:"从陌生到自发安利的完整旅程"},
+  {m:2,s:2,t:"mcq",q:"5A模型中，从A2到A3（兴趣→主动了解）的核心驱动力是？",
+   o:["产品评测/口碑内容/KOL种草，让用户从被动接受到主动搜索","广告曝光增加","价格促销刺激","线下门店体验"],
+   a:0,h:"内容触发主动探索"},
+  {m:2,s:2,t:"ord",q:"营销战役三战递进的正确顺序：",
+   items:["心智之战（品牌广告+PR+话题制造）","体验之战（场景体验+KOL证明+口碑传播）","收割之战（效果广告+促销转化+渠道冲量）"],
+   a:[0,1,2],h:"先占心智→再验证→再收割"},
+  {m:2,s:2,t:"mcq",q:"为什么不能跳过'心智之战'直接做'收割之战'？",
+   o:["没有心智基础的促销只能靠价格吸引，无法建立溢价能力和品牌粘性","因为预算不够","法规不允许","消费者不相信促销"],
+   a:0,h:"心智是溢价的前提"},
+  {m:2,s:2,t:"mcq",q:"KOL在5A旅程中最重要的贡献阶段是？",
+   o:["A2→A3（兴趣到了解）：通过深度内容帮助用户完成认知跃迁","A1（初次认知曝光）","A4（临门一脚促成购买）","A5（复购维系）"],
+   a:0,h:"KOL=内容深度背书"},
+  {m:2,s:2,t:"mul",q:"首销后的复盘核心问题包括哪些？（多选）",
+   o:["GTM漏斗哪个环节损耗最大","核心人群转化是否达预期","ASP是否符合定位","广告点击率是否达标","库存周转天数"],
+   a:[0,1,2],h:"漏斗效率+人群质量+ASP三维复盘"},
+
+  // ============ MODULE 3 : 复盘与品牌建设 ============
+  // -- 复盘方法论
+  {m:3,s:0,t:"ord",q:"复盘闭环四步的正确顺序：",
+   items:["目标对比（实际vs计划，量化差距）","过程复盘（漏斗环节分析）","归因分析（外部/内部因素拆解）","经验沉淀与优化迭代"],
+   a:[0,1,2,3],h:"对比→分析→归因→沉淀"},
+  {m:3,s:0,t:"mcq",q:"KANO模型中'必备型需求'的特征是？",
+   o:["做到用户不表扬，缺失用户强烈不满——准入门槛","做好极叫好，不做不骂","越做越好越被认可","只有高端用户关注"],
+   a:0,h:"基本需求=必须有，但不能靠它差异化"},
+  {m:3,s:0,t:"mcq",q:"KANO模型中'兴奋型需求'的战略价值是？",
+   o:["超出用户预期的惊喜，形成差异化优势；需判断技术拐点是否到来","是产品的核心功能","是用户最基础的要求","是竞品已全面普及的功能"],
+   a:0,h:"Delighter=差异化突破口"},
+  {m:3,s:0,t:"mul",q:"复盘四原则包括以下哪些？（多选）",
+   o:["少谈现象多挖根因","成功归因找外因、失败归因找内因","对事不对人","用未来视角发言","谁的责任谁承担","以KPI为准"],
+   a:[0,1,2,3],h:"复盘是为了学习和改进，不是追责"},
+  {m:3,s:0,t:"mcq",q:"'低端靠销、中端靠赢、高端靠品'这句话的本质含义是？",
+   o:["三层市场的胜负手不同：量·竞争力·品牌溢价","三个市场用三套价格策略","三层市场用三种渠道","三层市场用三种销售人员"],
+   a:0,h:"层级不同，成功要素不同"},
+  {m:3,s:0,t:"mul",q:"用户策略复盘三大维度包括？（多选）",
+   o:["量（销量·ASP·利润结构）","质（用户画像·流入·流失）","GTM有效性（漏斗转化）","竞品动向","团队绩效"],
+   a:[0,1,2],h:"量质GTM三维"},
+
+  // -- 品牌漏斗与忠诚
+  {m:3,s:1,t:"ord",q:"品牌漏斗四层从上到下正确顺序：",
+   items:["知名度：让目标人群认识你","考虑度：进入购买清单，不被排除","偏好度：在候选清单中排名第一（核心战场）","忠诚度：持续购买+主动推荐"],
+   a:[0,1,2,3],h:"认识→考虑→偏爱→忠诚"},
+  {m:3,s:1,t:"mcq",q:"品牌漏斗中，'偏好度'为什么是核心战场？",
+   o:["消费者通常进入2-3个品牌对比，最终选择偏好最高者；此处决定成败","知名度更容易建立","忠诚度投入产出更高","考虑度进入门槛最低"],
+   a:0,h:"最终购买决策在偏好层"},
+  {m:3,s:1,t:"ord",q:"用户忠诚度三种'护城河'从弱到强的正确排序：",
+   items:["程序性成本（换起来麻烦）","资产性成本（换了会亏损）","情感性成本（换了就背叛自己）"],
+   a:[0,1,2],h:"程序→资产→情感"},
+  {m:3,s:1,t:"mcq",q:"情感性成本锁最强但也最脆弱，原因是？",
+   o:["建立在价值观认同上，一旦品牌背叛价值观（如始祖鸟事件）瞬间崩塌","情感容易被竞品替代","情感锁建立成本最高","情感锁只对年轻用户有效"],
+   a:0,h:"价值观背叛=情感锁断裂"},
+  {m:3,s:1,t:"mcq",q:"品牌屋的最高层（屋顶）代表什么？",
+   o:["品牌志向（Brand Purpose）：品牌存在的终极意义与对世界的承诺","品牌定位（Positioning）","产品功能利益","品牌Slogan"],
+   a:0,h:"屋顶=最高层抽象"},
+  {m:3,s:1,t:"ord",q:"品牌屋从底到顶正确顺序：",
+   items:["产品支撑（功能特性/RTB）","功能价值+情感价值","品牌定位与个性","品牌志向（Brand Purpose）"],
+   a:[0,1,2,3],h:"由具体到抽象"},
+
+  // -- 品牌人设与长期主义
+  {m:3,s:2,t:"mcq",q:"缪斯（Muse）在品牌策略中的定义是？",
+   o:["从最高价值用户中抽象出的虚拟人物，用于反向校验所有品牌动作是否一致","品牌代言人的选择标准","目标消费者的平均画像","品牌创始人的人格化表达"],
+   a:0,h:"苹果的缪斯=the crazy one"},
+  {m:3,s:2,t:"mul",q:"品牌人设（缪斯）的五个维度通常包括？（多选）",
+   o:["专业可靠","高端品质","创新引领","用户共情","共创共赢","价格实惠"],
+   a:[0,1,2,3,4],h:"一个高端品牌应有的人格特质"},
+  {m:3,s:2,t:"mcq",q:"为什么要用'缪斯'而非'平均用户画像'来指导品牌？",
+   o:["平均用户=最平庸的人，缪斯=最具辐射力的人；品牌应向往差异性，而非迎合大众","缪斯更容易研究","平均用户数据不够精确","缪斯成本更低"],
+   a:0,h:"差异性永远来自辐射力强的小群体"},
+  {m:3,s:2,t:"mcq",q:"课程最核心的底层逻辑金句是？",
+   o:["差异性永远来自有辐射力的小群体，而非试图取悦所有人的大众市场","做好产品自然有用户","低价是最好的竞争策略","大数据能解决所有问题"],
+   a:0,h:"课程核心论点"},
+  {m:3,s:2,t:"mcq",q:"品牌长期建设与短期促销最本质的冲突是？",
+   o:["促销传递'降价才值'的信号，侵蚀用户对品牌价格锚点的认知","促销期间销量更高","品牌建设耗时太长","短期促销效果不好衡量"],
+   a:0,h:"促销是借贷未来"},
+  {m:3,s:2,t:"ord",q:"品牌建设长期路径正确顺序：",
+   items:["建立品牌认知（知名度+考虑度）","构建偏好优势（情感价值+独特定位）","深化忠诚体系（情感锁+社群生态）","品牌资产沉淀（溢价能力+口碑复利）"],
+   a:[0,1,2,3],h:"认知→偏好→忠诚→资产"}
+];
+
+// =============== STATE ===============
+var STATE = {
+  mode: null,          // 'random' | 'module'
+  modFilter: null,     // module id when mode='module'
+  quiz: [],            // current 5 questions
+  cur: 0,              // current question index
+  score: 0,
+  done: false,
+  reviews: [],
+  userSelected: [],    // for multi
+  dragSrc: null
+};
+
+// =============== INIT STATS ===============
+function initStats(){
+  var c={mcq:0,mul:0,ord:0};
+  BANK.forEach(function(q){c[q.t]++});
+  document.getElementById('statTotal').textContent = BANK.length;
+  document.getElementById('statMcq').textContent = c.mcq;
+  document.getElementById('statMul').textContent = c.mul;
+  document.getElementById('statOrd').textContent = c.ord;
+}
+
+// =============== RENDER MOD GRID ===============
+function renderModGrid(){
+  var g = document.getElementById('modGrid');
+  g.innerHTML = MODS.map(function(m){
+    var count = BANK.filter(function(q){return q.m===m.id}).length;
+    return '<button class="mod-card mc' + (m.id+1) + '" data-mid="' + m.id + '">'
+      + '<div class="mc-n">模块 ' + (m.id+1) + ' · ' + count + '题</div>'
+      + '<div class="mc-t">' + m.title + '</div>'
+      + '<div class="mc-d">' + m.desc + '</div>'
+      + '</button>';
+  }).join('');
+}
+
+// =============== RANDOM PICK LOGIC ===============
+function shuffle(arr){
+  var a = arr.slice();
+  for (var i=a.length-1;i>0;i--){
+    var j = Math.floor(Math.random()*(i+1));
+    var t = a[i]; a[i]=a[j]; a[j]=t;
+  }
+  return a;
+}
+
+function pickQuiz(mode, modFilter){
+  // Filter bank by mode
+  var pool = mode === 'module' ? BANK.filter(function(q){return q.m===modFilter}) : BANK.slice();
+  // Split by type
+  var byType = {mcq:[], mul:[], ord:[]};
+  pool.forEach(function(q){ byType[q.t].push(q); });
+  Object.keys(byType).forEach(function(k){ byType[k] = shuffle(byType[k]); });
+
+  var picked = [];
+  // Ensure at least 1 of each type (if available)
+  ['mcq','mul','ord'].forEach(function(t){
+    if (byType[t].length > 0) picked.push(byType[t].shift());
+  });
+
+  // Fill up to 5 with remaining pool, randomized
+  var remain = [].concat(byType.mcq, byType.mul, byType.ord);
+  remain = shuffle(remain);
+  while (picked.length < 5 && remain.length > 0){
+    picked.push(remain.shift());
+  }
+  // Final shuffle so type order feels random
+  return shuffle(picked);
+}
+
+// =============== START QUIZ ===============
+function startQuiz(mode, modFilter){
+  STATE.mode = mode;
+  STATE.modFilter = modFilter != null ? modFilter : null;
+  STATE.quiz = pickQuiz(mode, modFilter);
+  STATE.cur = 0;
+  STATE.score = 0;
+  STATE.done = false;
+  STATE.reviews = [];
+  STATE.userSelected = [];
+  document.getElementById('home').style.display = 'none';
+  document.getElementById('rp').classList.remove('show');
+  document.getElementById('qa').style.display = 'block';
+  renderQ();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// =============== RENDER QUESTION ===============
+function renderQ(){
+  var q = STATE.quiz[STATE.cur];
+  var tot = STATE.quiz.length;
+  var pct = Math.round((STATE.cur / tot) * 100);
+  var typeLabels = {mcq:'单选题', mul:'多选题', ord:'排序题'};
+  var typeCls = {mcq:'b-mcq', mul:'b-mul', ord:'b-ord'};
+  var modeLabel = STATE.mode === 'random' ? '🎲 随机模式' : '📚 ' + MODS[STATE.modFilter].title;
+  var modInfo = MODS[q.m];
+  var secInfo = modInfo.sections[q.s];
+
+  STATE.userSelected = [];
+  STATE.done = false;
+
+  var html = '<div class="qwrap">'
+    + '<div class="pbar-wrap"><div class="pbar-meta">'
+    + '<span class="mode-mini">' + modeLabel + '</span>'
+    + '<span>' + (STATE.cur+1) + ' / ' + tot + '</span></div>'
+    + '<div class="pbar-track"><div class="pbar-fill" style="width:' + pct + '%"></div></div></div>'
+    + '<div class="qcard">'
+    + '<div class="qmeta">'
+    + '<span class="qbadge ' + typeCls[q.t] + '">' + typeLabels[q.t] + '</span>'
+    + '<span class="qmod qm' + (q.m+1) + '">' + secInfo.emoji + ' ' + modInfo.title + ' · ' + secInfo.name + '</span>'
+    + '<span class="qnum">第 ' + (STATE.cur+1) + ' 题</span>'
+    + '</div>'
+    + '<div class="qtext">' + escapeHtml(q.q) + '</div>';
+
+  if (q.h){
+    html += '<span class="hint-toggle" id="htbtn">💡 查看提示</span>'
+      + '<div class="hint-box" id="hbox">' + escapeHtml(q.h) + '</div>';
+  }
+
+  if (q.t === 'mcq'){
+    html += '<div class="opts" id="optlist">';
+    for (var i=0;i<q.o.length;i++){
+      html += '<button class="opt sgl" data-oi="' + i + '">'
+        + '<span class="opt-mk">' + String.fromCharCode(65+i) + '</span>'
+        + '<span class="opt-body">' + escapeHtml(q.o[i]) + '</span></button>';
+    }
+    html += '</div>';
+  } else if (q.t === 'mul'){
+    html += '<div class="ord-hint">☑️ 多选题，可选多个选项；确认后点击提交</div>';
+    html += '<div class="opts" id="optlist">';
+    for (var i=0;i<q.o.length;i++){
+      html += '<button class="opt mul" data-oi="' + i + '">'
+        + '<span class="opt-mk">' + String.fromCharCode(65+i) + '</span>'
+        + '<span class="opt-body">' + escapeHtml(q.o[i]) + '</span></button>';
+    }
+    html += '</div>';
+  } else if (q.t === 'ord'){
+    html += '<div class="ord-hint">🖱️ 拖动排序，完成后点击提交</div>'
+      + '<div class="ord-list" id="ordlist">';
+    // Shuffle initial order display so user must actually re-order
+    var initialOrder = shuffle(q.items.map(function(_,i){return i}));
+    for (var k=0;k<initialOrder.length;k++){
+      var idx = initialOrder[k];
+      html += '<div class="ord-item" draggable="true" data-oi="' + idx + '">'
+        + '<span class="hdl">⠿</span><span class="ino">' + (k+1) + '</span>'
+        + '<span>' + escapeHtml(q.items[idx]) + '</span></div>';
+    }
+    html += '</div>';
+  }
+
+  html += '<div class="fb" id="fb"></div><div class="acts">';
+  if (q.t !== 'mcq'){
+    html += '<button class="btn-p" id="btnSubmit">提交答案</button>';
+  }
+  html += '<button class="btn-g" id="btnNextQ" style="display:none">下一题 →</button>'
+    + '<button class="btn-g" id="btnQuit" style="margin-left:auto">✕ 中止本轮</button>'
+    + '</div></div></div>';
+
+  document.getElementById('qa').innerHTML = html;
+  bindQ();
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]});
+}
+
+// =============== BIND EVENTS ===============
+function bindQ(){
+  var hbtn = document.getElementById('htbtn');
+  if (hbtn) hbtn.addEventListener('click', function(){
+    var hb = document.getElementById('hbox');
+    var v = hb.style.display === 'block';
+    hb.style.display = v ? 'none' : 'block';
+    hbtn.textContent = v ? '💡 查看提示' : '🙈 隐藏提示';
+  });
+
+  var q = STATE.quiz[STATE.cur];
+
+  // MCQ single-select immediate
+  if (q.t === 'mcq'){
+    document.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if (STATE.done) return;
+        chkMCQ(parseInt(this.dataset.oi));
+      });
+    });
+  }
+  // Multi-select toggle
+  if (q.t === 'mul'){
+    document.querySelectorAll('.opt').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        if (STATE.done) return;
+        var i = parseInt(this.dataset.oi);
+        var idx = STATE.userSelected.indexOf(i);
+        if (idx >= 0){ STATE.userSelected.splice(idx,1); this.classList.remove('selected'); }
+        else { STATE.userSelected.push(i); this.classList.add('selected'); }
+      });
+    });
+  }
+
+  var sb = document.getElementById('btnSubmit');
+  if (sb) sb.addEventListener('click', function(){
+    if (STATE.done) return;
+    if (q.t === 'mul') chkMul();
+    else if (q.t === 'ord') chkOrd();
+  });
+
+  var nb = document.getElementById('btnNextQ');
+  if (nb) nb.addEventListener('click', function(){
+    STATE.cur++;
+    if (STATE.cur >= STATE.quiz.length) showResult();
+    else renderQ();
+  });
+
+  var qb = document.getElementById('btnQuit');
+  if (qb) qb.addEventListener('click', function(){
+    if (confirm('确定要中止本轮测验并返回首页吗？')){
+      goHome();
+    }
+  });
+
+  // Drag-drop for ord
+  if (q.t === 'ord'){
+    document.querySelectorAll('.ord-item').forEach(function(item){
+      item.addEventListener('dragstart', function(e){
+        STATE.dragSrc = this; e.dataTransfer.effectAllowed = 'move';
+        var self = this; setTimeout(function(){ self.classList.add('dragging'); },0);
+      });
+      item.addEventListener('dragover', function(e){ e.preventDefault(); this.classList.add('dov'); });
+      item.addEventListener('dragleave', function(){ this.classList.remove('dov'); });
+      item.addEventListener('drop', function(e){
+        e.preventDefault(); this.classList.remove('dov');
+        if (STATE.dragSrc === this) return;
+        var list = document.getElementById('ordlist');
+        var all = Array.from(list.querySelectorAll('.ord-item'));
+        var fi = all.indexOf(STATE.dragSrc), ti = all.indexOf(this);
+        if (fi < ti) list.insertBefore(STATE.dragSrc, this.nextSibling);
+        else list.insertBefore(STATE.dragSrc, this);
+        STATE.dragSrc.classList.remove('dragging');
+        Array.from(list.querySelectorAll('.ord-item')).forEach(function(el,i){ el.querySelector('.ino').textContent = i+1; });
+      });
+      item.addEventListener('dragend', function(){
+        this.classList.remove('dragging','dov');
+      });
+
+      // Touch fallback (mobile) — simple tap to swap-up
+      item.addEventListener('touchstart', function(e){
+        this.dataset.tstart = Date.now();
+      });
+    });
+  }
+}
+
+// =============== CHECK MCQ ===============
+function chkMCQ(i){
+  STATE.done = true;
+  var q = STATE.quiz[STATE.cur];
+  var btns = document.querySelectorAll('.opt');
+  btns.forEach(function(b){ b.disabled = true; });
+  var ok = i === q.a;
+  btns[i].classList.add(ok ? 'ok' : 'er');
+  if (!ok) btns[q.a].classList.add('ok');
+  showFB(ok, q.o[q.a]);
+  STATE.reviews.push({ok:ok, q:q.q, a:q.o[q.a], m:q.m, t:q.t});
+  if (ok) STATE.score++;
+  showNxtBtn();
+}
+
+// =============== CHECK MULTI ===============
+function chkMul(){
+  var q = STATE.quiz[STATE.cur];
+  if (STATE.userSelected.length === 0){
+    alert('请至少选择一个选项');
+    return;
+  }
+  STATE.done = true;
+  var correct = q.a.slice().sort();
+  var sel = STATE.userSelected.slice().sort();
+  var ok = correct.length === sel.length && correct.every(function(v,i){return v===sel[i]});
+
+  var btns = document.querySelectorAll('.opt');
+  btns.forEach(function(b, i){
+    b.disabled = true;
+    b.classList.remove('selected');
+    var isAnswer = q.a.indexOf(i) >= 0;
+    var isSelected = STATE.userSelected.indexOf(i) >= 0;
+    if (isAnswer && isSelected) b.classList.add('ok');
+    else if (!isAnswer && isSelected) b.classList.add('er');
+    else if (isAnswer && !isSelected) b.classList.add('missed');
+  });
+
+  var answerText = q.a.map(function(i){return String.fromCharCode(65+i) + '. ' + q.o[i]}).join(' ； ');
+  showFB(ok, answerText);
+  STATE.reviews.push({ok:ok, q:q.q, a:answerText, m:q.m, t:q.t});
+  if (ok) STATE.score++;
+  var sb = document.getElementById('btnSubmit');
+  if (sb) sb.disabled = true;
+  showNxtBtn();
+}
+
+// =============== CHECK ORD ===============
+function chkOrd(){
+  STATE.done = true;
+  var q = STATE.quiz[STATE.cur];
+  var items = document.querySelectorAll('#ordlist .ord-item');
+  var allOk = true;
+  items.forEach(function(el, i){
+    var orig = parseInt(el.dataset.oi);
+    var ok = orig === q.a[i];
+    el.classList.add(ok ? 'ok' : 'er');
+    el.draggable = false;
+    if (!ok) allOk = false;
+  });
+  var ans = q.a.map(function(i){return q.items[i]}).join(' → ');
+  showFB(allOk, ans);
+  STATE.reviews.push({ok:allOk, q:q.q, a:ans, m:q.m, t:q.t});
+  if (allOk) STATE.score++;
+  var sb = document.getElementById('btnSubmit');
+  if (sb) sb.disabled = true;
+  showNxtBtn();
+}
+
+function showFB(ok, ans){
+  var fb = document.getElementById('fb');
+  fb.className = 'fb show ' + (ok ? 'ok' : 'er');
+  fb.innerHTML = ok
+    ? '✅ 回答正确！'
+    : '❌ 答错了<span class="fb-ans">正确答案：<b>' + escapeHtml(ans) + '</b></span>';
+}
+
+function showNxtBtn(){
+  var nb = document.getElementById('btnNextQ');
+  if (nb){
+    nb.style.display = 'inline-flex';
+    if (STATE.cur === STATE.quiz.length - 1) nb.textContent = '查看结果 →';
+  }
+}
+
+// =============== RESULT ===============
+function showResult(){
+  var tot = STATE.quiz.length;
+  var pct = Math.round((STATE.score / tot) * 100);
+  document.getElementById('qa').style.display = 'none';
+  document.getElementById('qa').innerHTML = '';
+  var rp = document.getElementById('rp');
+
+  var rsc = document.getElementById('rsc');
+  rsc.textContent = STATE.score + ' / ' + tot;
+  rsc.className = 'rscore';
+  if (pct < 60) rsc.classList.add('low');
+  else if (pct < 80) rsc.classList.add('mid');
+
+  document.getElementById('rstars').textContent = pct >= 80 ? '🎉 ⭐⭐⭐' : pct >= 60 ? '⭐⭐' : '⭐';
+  document.getElementById('rlb').textContent = pct >= 80
+    ? '优秀！GTM操盘知识掌握扎实，可以进入实战应用'
+    : pct >= 60
+      ? '良好，有少量关键点需要巩固，建议再抽一组'
+      : '需要加强复习，重点关注错题模块的核心概念';
+
+  // Reviews
+  var wrongs = STATE.reviews.filter(function(r){return !r.ok});
+  var revHtml = '';
+  if (wrongs.length === 0){
+    revHtml = '<h3 style="color:var(--ok)">🎉 全部答对，本轮完美通关！</h3>';
+  } else {
+    revHtml = '<h3>📋 错题回顾（' + wrongs.length + ' 题）</h3>';
+    wrongs.forEach(function(r){
+      var mod = MODS[r.m];
+      var tag = {mcq:'单选',mul:'多选',ord:'排序'}[r.t];
+      var qShort = r.q.length > 70 ? r.q.slice(0,70) + '…' : r.q;
+      revHtml += '<div class="rev-item">'
+        + '<div class="rev-q">❌ [' + tag + '·' + mod.title + '] ' + escapeHtml(qShort) + '</div>'
+        + '<div class="rev-a">✔ 正确答案：' + escapeHtml(r.a) + '</div>'
+        + '</div>';
+    });
+  }
+  document.getElementById('revArea').innerHTML = revHtml;
+
+  rp.classList.add('show');
+  rp.scrollIntoView({behavior:'smooth', block:'start'});
+
+  // Confetti trigger for 80%+
+  if (pct >= 80) launchConfetti();
+}
+
+// =============== CONFETTI ANIMATION ===============
+function launchConfetti(){
+  var canvas = document.getElementById('confetti');
+  var ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  var colors = ['#2e8b57','#2563eb','#c76d13','#7c3aed','#ff6b6b','#feca57','#48dbfb','#ff9ff3','#1dd1a1'];
+  var particles = [];
+  var N = 180;
+  for (var i=0;i<N;i++){
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: -20 - Math.random() * canvas.height * 0.5,
+      vx: (Math.random() - 0.5) * 6,
+      vy: 2 + Math.random() * 5,
+      size: 6 + Math.random() * 8,
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.25,
+      col: colors[Math.floor(Math.random() * colors.length)],
+      shape: Math.floor(Math.random() * 3)
+    });
+  }
+  var start = Date.now();
+  var duration = 4500;
+
+  function draw(){
+    var elapsed = Date.now() - start;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(function(p){
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.11;
+      p.vx *= 0.995;
+      p.rot += p.vr;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.col;
+      if (p.shape === 0){
+        ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size * 0.55);
+      } else if (p.shape === 1){
+        ctx.beginPath();
+        ctx.arc(0,0,p.size/2,0,Math.PI*2);
+        ctx.fill();
+      } else {
+        ctx.beginPath();
+        ctx.moveTo(0,-p.size/2);
+        ctx.lineTo(p.size/2, p.size/2);
+        ctx.lineTo(-p.size/2, p.size/2);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+    });
+    if (elapsed < duration){
+      requestAnimationFrame(draw);
+    } else {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+  }
+  draw();
+}
+
+// =============== NAV ===============
+function goHome(){
+  document.getElementById('qa').style.display = 'none';
+  document.getElementById('qa').innerHTML = '';
+  document.getElementById('rp').classList.remove('show');
+  document.getElementById('home').style.display = 'block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// =============== INIT ===============
+document.addEventListener('DOMContentLoaded', function(){
+  initStats();
+  renderModGrid();
+
+  document.getElementById('btnRandom').addEventListener('click', function(){
+    startQuiz('random');
+  });
+
+  document.getElementById('modGrid').addEventListener('click', function(e){
+    var card = e.target.closest('.mod-card');
+    if (!card) return;
+    startQuiz('module', parseInt(card.dataset.mid));
+  });
+
+  document.getElementById('btnNewSet').addEventListener('click', function(){
+    // Same mode & filter, new random questions
+    startQuiz(STATE.mode, STATE.modFilter);
+  });
+
+  document.getElementById('btnHome').addEventListener('click', goHome);
+
+  window.addEventListener('resize', function(){
+    var c = document.getElementById('confetti');
+    c.width = window.innerWidth;
+    c.height = window.innerHeight;
+  });
+});
+</script>
+</body>
+</html>
